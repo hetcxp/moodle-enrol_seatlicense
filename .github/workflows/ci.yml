@@ -63,34 +63,34 @@ jobs:
           moodle-plugin-ci install --plugin ./plugin --db-host=127.0.0.1
 
       - name: PHP Lint
-        run: moodle-plugin-ci phplint ./plugin
+        run: moodle-plugin-ci phplint
 
       - name: PHP Copy/Paste Detector
         continue-on-error: true
-        run: moodle-plugin-ci phpcpd ./plugin
+        run: moodle-plugin-ci phpcpd
 
       - name: PHP Mess Detector
         continue-on-error: true
-        run: moodle-plugin-ci phpmd ./plugin
+        run: moodle-plugin-ci phpmd
 
       - name: Moodle Code Checker
-        run: moodle-plugin-ci codechecker ./plugin
+        run: moodle-plugin-ci codechecker
 
       - name: Moodle Validate
-        run: moodle-plugin-ci validate ./plugin
+        run: moodle-plugin-ci validate
 
       - name: Savepoints Check
-        run: moodle-plugin-ci savepoints ./plugin
+        run: moodle-plugin-ci savepoints
 
       - name: Mustache Lint
-        run: moodle-plugin-ci mustache ./plugin
+        run: moodle-plugin-ci mustache
 
       - name: Grunt Check
-        run: moodle-plugin-ci grunt ./plugin
+        run: moodle-plugin-ci grunt
 
       - name: PHPUnit Test Suite
         run: |
-          moodle-plugin-ci phpunit ./plugin 2>&1 | tee phpunit.log || {
+          moodle-plugin-ci phpunit 2>&1 | tee phpunit.log || {
             echo "### PHPUnit Test Failures (${{ matrix.moodle-branch }} / ${{ matrix.database }})" >> $GITHUB_STEP_SUMMARY
             echo '```' >> $GITHUB_STEP_SUMMARY
             tail -n 80 phpunit.log >> $GITHUB_STEP_SUMMARY

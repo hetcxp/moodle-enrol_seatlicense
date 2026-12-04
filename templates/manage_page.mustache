@@ -1,0 +1,277 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template enrol_seatlicense/manage_page
+
+    Accessible native Moodle administration dashboard for managing seat licenses.
+
+    Example context (json):
+    {
+        "canmanage": true,
+        "createurl": "/enrol/seatlicense/edit.php",
+        "hasconsole": true,
+        "consoleurl": "/admin/tool/management_console/index.php",
+        "kpis": {
+            "totallicenses": 4,
+            "activelicenses": 3,
+            "totalseats": 100,
+            "inuseseats": 42,
+            "availableseats": 58,
+            "pendingusers": 15,
+            "expiredseats": 0,
+            "activationsummary": "Pending: 15 | Activated: 42"
+        },
+        "filters": {
+            "actionurl": "/enrol/seatlicense/manage.php",
+            "reseturl": "/enrol/seatlicense/manage.php",
+            "searchvalue": "",
+            "statusoptions": [
+                {"value": -1, "label": "All", "selected": true}
+            ],
+            "typeoptions": [
+                {"value": -1, "label": "All", "selected": true}
+            ]
+        },
+        "haslicenses": true,
+        "licenses": [
+            {
+                "id": 1,
+                "name": "Enterprise Cohort 2026",
+                "hasreference": true,
+                "reference": "ENT-2026",
+                "isreusable": false,
+                "typelabel": "Standard",
+                "isactive": true,
+                "statuslabel": "Active",
+                "allocations": 50,
+                "consumedseats": 10,
+                "inuseseats": 10,
+                "availableseats": 40,
+                "pendingusers": 5,
+                "pendingvsactivated": "Pending: 5 | Activated: 10",
+                "validitytext": "No expiration",
+                "hascourses": true,
+                "courses": [
+                    {
+                        "courseid": 2,
+                        "fullname": "Onboarding Course",
+                        "activationurl": "/course/view.php?id=2",
+                        "activationlabel": "Open activation page: Onboarding Course"
+                    }
+                ],
+                "canmanage": true,
+                "candelete": false,
+                "editurl": "/enrol/seatlicense/edit.php?id=1",
+                "assignurl": "/enrol/seatlicense/assign.php?id=1",
+                "deleteurl": "/enrol/seatlicense/manage.php?action=delete&id=1"
+            }
+        ],
+        "totalcount": 1
+    }
+}}
+<section class="enrol-seatlicense-manage" aria-labelledby="seatlicense-manage-heading">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+        <div>
+            <h2 id="seatlicense-manage-heading" class="h4 mb-1">{{#str}}managelicenses, enrol_seatlicense{{/str}}</h2>
+            <p class="text-muted mb-0">{{#str}}managelicenses_desc, enrol_seatlicense{{/str}}</p>
+        </div>
+        {{#canmanage}}
+        <div class="mt-2 mt-md-0">
+            <a href="{{createurl}}" class="btn btn-primary">{{#str}}createlicense, enrol_seatlicense{{/str}}</a>
+        </div>
+        {{/canmanage}}
+    </div>
+
+    {{#hasconsole}}
+    <div class="alert alert-info d-flex flex-wrap justify-content-between align-items-center mb-4"
+         role="region"
+         aria-label="{{#str}}openconsole, enrol_seatlicense{{/str}}">
+        <span class="mr-2 me-2">{{#str}}openconsole_desc, enrol_seatlicense{{/str}}</span>
+        <a href="{{consoleurl}}" class="btn btn-outline-primary btn-sm mt-2 mt-sm-0">
+            {{#str}}openconsole, enrol_seatlicense{{/str}}
+        </a>
+    </div>
+    {{/hasconsole}}
+
+    <div class="row mb-4" role="region" aria-label="{{#str}}summary_totallicenses, enrol_seatlicense{{/str}}">
+        <div class="col-6 col-md-3 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">{{#str}}summary_totallicenses, enrol_seatlicense{{/str}}</div>
+                    <div class="h3 mb-1">{{kpis.totallicenses}}</div>
+                    <div class="small text-muted">{{#str}}summary_activelicenses, enrol_seatlicense{{/str}}: {{kpis.activelicenses}}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">{{#str}}summary_totalseats, enrol_seatlicense{{/str}}</div>
+                    <div class="h3 mb-1">{{kpis.totalseats}}</div>
+                    <div class="small text-muted">{{#str}}summary_availableseats, enrol_seatlicense{{/str}}: {{kpis.availableseats}}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">{{#str}}summary_usedseats, enrol_seatlicense{{/str}}</div>
+                    <div class="h3 mb-1">{{kpis.inuseseats}}</div>
+                    <div class="small text-muted">{{#str}}summary_activatedallocations, enrol_seatlicense{{/str}}: {{kpis.inuseseats}}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3">
+            <div class="card h-100 border-info">
+                <div class="card-body">
+                    <div class="text-muted small">{{#str}}summary_pendingallocations, enrol_seatlicense{{/str}}</div>
+                    <div class="h3 mb-1">{{kpis.pendingusers}}</div>
+                    <div class="small text-muted">{{kpis.activationsummary}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form method="get"
+          action="{{filters.actionurl}}"
+          class="card card-body mb-4"
+          role="search"
+          aria-label="{{#str}}filter_search, enrol_seatlicense{{/str}}">
+        <div class="row align-items-end">
+            <div class="col-md-5 mb-2 mb-md-0">
+                <label for="seatlicense-filter-search" class="form-label small fw-bold font-weight-bold">
+                    {{#str}}filter_search, enrol_seatlicense{{/str}}
+                </label>
+                <input id="seatlicense-filter-search"
+                       type="search"
+                       name="search"
+                       value="{{filters.searchvalue}}"
+                       class="form-control"
+                       placeholder="{{#str}}filter_search, enrol_seatlicense{{/str}}">
+            </div>
+            <div class="col-sm-6 col-md-3 mb-2 mb-md-0">
+                <label for="seatlicense-filter-status" class="form-label small fw-bold font-weight-bold">
+                    {{#str}}filter_status, enrol_seatlicense{{/str}}
+                </label>
+                <select id="seatlicense-filter-status" name="status" class="form-control form-select">
+                    {{#filters.statusoptions}}
+                    <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                    {{/filters.statusoptions}}
+                </select>
+            </div>
+            <div class="col-sm-6 col-md-2 mb-2 mb-md-0">
+                <label for="seatlicense-filter-type" class="form-label small fw-bold font-weight-bold">
+                    {{#str}}filter_type, enrol_seatlicense{{/str}}
+                </label>
+                <select id="seatlicense-filter-type" name="licensetype" class="form-control form-select">
+                    {{#filters.typeoptions}}
+                    <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                    {{/filters.typeoptions}}
+                </select>
+            </div>
+            <div class="col-md-2 d-flex">
+                <button type="submit" class="btn btn-secondary mr-2 me-2">{{#str}}filter_apply, enrol_seatlicense{{/str}}</button>
+                <a href="{{filters.reseturl}}" class="btn btn-outline-secondary">{{#str}}filter_reset, enrol_seatlicense{{/str}}</a>
+            </div>
+        </div>
+    </form>
+
+    {{#haslicenses}}
+    <div class="table-responsive">
+        <table class="generaltable table table-striped table-hover">
+            <caption class="sr-only visually-hidden">{{#str}}managelicenses, enrol_seatlicense{{/str}}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}}col_name, enrol_seatlicense{{/str}}</th>
+                    <th scope="col">{{#str}}col_type, enrol_seatlicense{{/str}}</th>
+                    <th scope="col">{{#str}}col_status, enrol_seatlicense{{/str}}</th>
+                    <th scope="col">{{#str}}col_seats, enrol_seatlicense{{/str}}</th>
+                    <th scope="col">{{#str}}col_pendingvsactivated, enrol_seatlicense{{/str}}</th>
+                    <th scope="col">{{#str}}col_validity, enrol_seatlicense{{/str}}</th>
+                    <th scope="col">{{#str}}col_courses, enrol_seatlicense{{/str}}</th>
+                    {{#canmanage}}
+                    <th scope="col">{{#str}}col_actions, enrol_seatlicense{{/str}}</th>
+                    {{/canmanage}}
+                </tr>
+            </thead>
+            <tbody>
+                {{#licenses}}
+                <tr>
+                    <th scope="row">
+                        <div>{{name}}</div>
+                        {{#hasreference}}
+                        <div class="small text-muted">{{#str}}col_reference, enrol_seatlicense{{/str}}: {{reference}}</div>
+                        {{/hasreference}}
+                    </th>
+                    <td>
+                        <span class="badge {{#isreusable}}badge-info bg-info text-dark{{/isreusable}}{{^isreusable}}badge-light bg-light text-dark{{/isreusable}}">
+                            {{typelabel}}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge {{#isactive}}badge-success bg-success text-white{{/isactive}}{{^isactive}}badge-secondary bg-secondary text-white{{/isactive}}">
+                            {{statuslabel}}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="fw-bold font-weight-bold">{{consumedseats}} / {{allocations}}</div>
+                        <div class="small text-muted">{{#str}}summary_availableseats, enrol_seatlicense{{/str}}: {{availableseats}}</div>
+                    </td>
+                    <td>{{pendingvsactivated}}</td>
+                    <td>{{validitytext}}</td>
+                    <td>
+                        {{#hascourses}}
+                        <ul class="list-unstyled mb-0">
+                            {{#courses}}
+                            <li class="mb-1">
+                                <a href="{{activationurl}}" aria-label="{{activationlabel}}">{{fullname}}</a>
+                            </li>
+                            {{/courses}}
+                        </ul>
+                        {{/hascourses}}
+                        {{^hascourses}}
+                        <span class="text-muted">{{#str}}nocourseslinked, enrol_seatlicense{{/str}}</span>
+                        {{/hascourses}}
+                    </td>
+                    {{#canmanage}}
+                    <td>
+                        <div class="d-flex flex-wrap">
+                            <a href="{{editurl}}" class="btn btn-sm btn-outline-primary mr-1 me-1 mb-1">
+                                {{#str}}editlicense, enrol_seatlicense{{/str}}
+                            </a>
+                            <a href="{{assignurl}}" class="btn btn-sm btn-outline-secondary mr-1 me-1 mb-1">
+                                {{#str}}assignbindings, enrol_seatlicense{{/str}}
+                            </a>
+                            {{#candelete}}
+                            <a href="{{deleteurl}}" class="btn btn-sm btn-outline-danger mb-1">
+                                {{#str}}deletelicense, enrol_seatlicense{{/str}}
+                            </a>
+                            {{/candelete}}
+                        </div>
+                    </td>
+                    {{/canmanage}}
+                </tr>
+                {{/licenses}}
+            </tbody>
+        </table>
+    </div>
+    {{/haslicenses}}
+
+    {{^haslicenses}}
+    <div class="alert alert-info" role="status">{{#str}}nolicensesfound, enrol_seatlicense{{/str}}</div>
+    {{/haslicenses}}
+</section>
